@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU Scheduling Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>CPU Scheduling Algorithm Visualizer</h1>
+  <p style="text-align:center;margin:-6px 0 18px;color:#475569;">Simulate FCFS, SJF, Priority and Round Robin with animated timeline and queue.</p>
+
+  <div class="container">
+    <div class="controls">
+      <label>Algorithm:
+        <select id="algorithm">
+          <option value="FCFS">FCFS</option>
+          <option value="SJF">SJF</option>
+          <option value="Priority">Priority</option>
+          <option value="RR">Round Robin</option>
+        </select>
+      </label>
+      <label id="quantumBox" style="display:none;">Time Quantum:
+        <input type="number" id="quantum" min="1" placeholder="Quantum">
+      </label>
+      <label>Number of Processes:
+        <input type="number" id="numProcesses" value="3" min="1">
+      </label>
+      <label>Speed:
+        <select id="speed">
+          <option value="slow">Slow</option>
+          <option value="normal" selected>Normal</option>
+          <option value="fast">Fast</option>
+        </select>
+      </label>
+      <button id="generate">Generate</button>
+    </div>
+
+    <table id="processTable">
+      <thead>
+        <tr>
+          <th>Process</th>
+          <th>Arrival Time</th>
+          <th>Burst Time</th>
+          <th class="priority-header" style="display:none;">Priority</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button id="run">▶ Run</button>
+    </div>
+
+    <div id="queue" class="queue" style="display:none;"></div>
+
+    <div class="gantt-box">
+      <div id="gantt" class="gantt"></div>
+      <div id="timeLabels" class="time-labels"></div>
+    </div>
+
+    <div class="metrics" id="metrics"></div>
+  </div>
+
+  <footer style="text-align:center;color:#64748b;margin-top:16px;">
+    <small>Built for learning OS scheduling — tweak inputs and watch the timeline ✨</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
